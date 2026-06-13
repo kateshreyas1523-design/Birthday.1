@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Baccha 🎂❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+.fade { animation: fadeIn 1.5s ease-in-out; }
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+@keyframes float {
+  0% { transform: translateY(100vh); opacity:1; }
+  100% { transform: translateY(-10vh); opacity:0; }
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-br from-pink-200 to-red-200 text-center">
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div id="countdown" class="h-screen flex items-center justify-center text-6xl font-bold text-red-600">
+  5
+</div>
+
+<div id="main" class="hidden fade p-6">
+
+<h1 class="text-4xl font-bold text-red-600 mb-4">
+  Happy Birthday Baccha 🎂❤️
+</h1>
+
+<p class="text-lg text-gray-800 mb-6">
+  Today is your special day 🥺💖 <br>
+  You mean everything to me ❤️
+</p>
+
+<img src="https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif"
+ class="mx-auto rounded-lg w-72 mb-6">
+
+<img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+ class="mx-auto rounded-lg w-72 mb-6">
+
+<div class="space-x-4">
+
+<button onclick="showLove()" 
+ class="bg-red-500 text-white px-6 py-3 rounded-lg">
+ Surprise ❤️
+</button>
+
+<a href="https://wa.me/919834058272?text=Thank%20you%20baby%20❤️"
+ target="_blank"
+ class="bg-green-500 text-white px-6 py-3 rounded-lg">
+ Message Me 💬
+</a>
+
+</div>
+
+<p id="loveMsg" class="hidden mt-6 text-xl text-pink-700">
+ I love you so much baccha ❤️
+</p>
+
+</div>
+
+<script>
+let count = 5;
+let interval = setInterval(() => {
+  count--;
+  document.getElementById("countdown").innerText = count;
+
+  if(count === 0){
+    clearInterval(interval);
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("main").classList.remove("hidden");
+
+    document.body.addEventListener("click", () => {
+      document.getElementById("music").play();
+    }, { once: true });
+  }
+},1000);
+
+function showLove(){
+  document.getElementById("loveMsg").classList.remove("hidden");
+
+  for(let i=0;i<20;i++){
+    let heart = document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+</script>
+
+</body>
+</html>
